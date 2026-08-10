@@ -2,8 +2,9 @@
 // 60Hz physics simulation, 20Hz state patches to clients.
 // Client-side prediction: clients predict own vehicle, server corrects.
 
-import colyseusPkg from 'colyseus';
-const { Room } = colyseusPkg;
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { Room } = require('colyseus');
 import { RaceState, Player, Vec3, Quaternion } from '../schemas/RaceState.js';
 
 const TICK_RATE = 60;

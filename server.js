@@ -6,8 +6,9 @@
 //   race  — authoritative 60Hz physics, 20Hz state patches, 8-16 players
 //   hub   — MMO open world, interest-managed, 50 players per shard
 
-import colyseusPkg from 'colyseus';
-const { Server } = colyseusPkg;
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { Server } = require('colyseus');
 import { createServer } from 'http';
 import express from 'express';
 import cors from 'cors';

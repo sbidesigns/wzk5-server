@@ -2,18 +2,19 @@
 // Auto-syncs to all clients at patch rate.
 // Uses non-decorator API (defineTypes) so no TypeScript/Babel build step needed.
 
-import schemaPkg from '@colyseus/schema';
-const { Schema, MapSchema } = schemaPkg;
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { Schema, MapSchema, defineTypes } = require('@colyseus/schema');
 
 class Vec3 extends Schema {}
-Schema.defineTypes(Vec3, {
+defineTypes(Vec3, {
   x: 'number',
   y: 'number',
   z: 'number'
 });
 
 class Quaternion extends Schema {}
-Schema.defineTypes(Quaternion, {
+defineTypes(Quaternion, {
   x: 'number',
   y: 'number',
   z: 'number',
@@ -21,7 +22,7 @@ Schema.defineTypes(Quaternion, {
 });
 
 class Player extends Schema {}
-Schema.defineTypes(Player, {
+defineTypes(Player, {
   id: 'string',
   name: 'string',
   vehicleId: 'string',
@@ -41,7 +42,7 @@ Schema.defineTypes(Player, {
 });
 
 export class RaceState extends Schema {}
-Schema.defineTypes(RaceState, {
+defineTypes(RaceState, {
   trackId: 'string',
   modeId: 'string',
   phase: 'string',
