@@ -1,46 +1,53 @@
 // server/schemas/RaceState.js — Colyseus state schema for race room
 // Auto-syncs to all clients at patch rate.
+// Uses non-decorator API (defineTypes) so no TypeScript/Babel build step needed.
 
-import { Schema, MapSchema, type } from '@colyseus/schema';
+import { Schema, MapSchema } from '@colyseus/schema';
 
-class Vec3 extends Schema {
-  @type('number') x = 0;
-  @type('number') y = 0;
-  @type('number') z = 0;
-}
+class Vec3 extends Schema {}
+Schema.defineTypes(Vec3, {
+  x: 'number',
+  y: 'number',
+  z: 'number'
+});
 
-class Quaternion extends Schema {
-  @type('number') x = 0;
-  @type('number') y = 0;
-  @type('number') z = 0;
-  @type('number') w = 1;
-}
+class Quaternion extends Schema {}
+Schema.defineTypes(Quaternion, {
+  x: 'number',
+  y: 'number',
+  z: 'number',
+  w: 'number'
+});
 
-class Player extends Schema {
-  @type('string') id;
-  @type('string') name;
-  @type('string') vehicleId;
-  @type('string') characterId;
-  @type(Vec3) position = new Vec3();
-  @type(Quaternion) rotation = new Quaternion();
-  @type(Vec3) velocity = new Vec3();
-  @type('number') speedKmh = 0;
-  @type('boolean') ready = false;
-  @type('int32') lap = 0;
-  @type('int32') checkpoint = 0;
-  @type('boolean') finished = false;
-  @type('number') finishTime = 0;
-  @type('boolean') isBot = false;
-  @type('int32') ping = 0;
-  @type('int32') inputSequence = 0;
-}
+class Player extends Schema {}
+Schema.defineTypes(Player, {
+  id: 'string',
+  name: 'string',
+  vehicleId: 'string',
+  characterId: 'string',
+  position: Vec3,
+  rotation: Quaternion,
+  velocity: Vec3,
+  speedKmh: 'number',
+  ready: 'boolean',
+  lap: 'int32',
+  checkpoint: 'int32',
+  finished: 'boolean',
+  finishTime: 'number',
+  isBot: 'boolean',
+  ping: 'int32',
+  inputSequence: 'int32'
+});
 
-export class RaceState extends Schema {
-  @type('string') trackId;
-  @type('string') modeId;
-  @type('string') phase = 'waiting'; // waiting, countdown, racing, finished
-  @type('int32') countdown = 3;
-  @type('number') raceTime = 0;
-  @type('number') raceStartTime = 0;
-  @type({ map: Player }) players = new MapSchema();
-}
+export class RaceState extends Schema {}
+Schema.defineTypes(RaceState, {
+  trackId: 'string',
+  modeId: 'string',
+  phase: 'string',
+  countdown: 'int32',
+  raceTime: 'number',
+  raceStartTime: 'number',
+  players: { map: Player }
+});
+
+export { Vec3, Quaternion, Player };
