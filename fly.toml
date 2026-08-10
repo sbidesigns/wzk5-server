@@ -1,0 +1,30 @@
+# Fly.io config for wzk5-server
+# Deploy: fly launch --image node:18-alpine && fly deploy
+# Or: fly launch (follow prompts, it will detect package.json)
+
+app = "wzk5-server"
+primary_region = "sjc"
+
+[build]
+  image = "node:18-alpine"
+
+[env]
+  PORT = "8080"
+  CLIENT_ORIGINS = "https://sbidesigns.github.io"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_stop_machines_max = 0
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 250
+    soft_limit = 200
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

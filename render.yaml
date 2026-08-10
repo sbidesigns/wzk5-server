@@ -1,0 +1,22 @@
+# Render config for wzk5-server
+# Render will auto-detect this file when you connect the repo.
+# Or use the dashboard: New > Web Service > connect repo > it reads this file.
+
+services:
+  - type: web
+    name: wzk5-server
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 18.0.0
+      - key: CLIENT_ORIGINS
+        value: https://sbidesigns.github.io
+      # Add REDIS_URL here after creating a Redis instance on Render
+      # - key: REDIS_URL
+      #   sync: false
