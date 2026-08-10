@@ -1,5 +1,6 @@
 // server/rooms/LobbyRoom.js — Pre-game lobby with matchmaking + bot backfill
-import { Room } from 'colyseus';
+import colyseusPkg from 'colyseus';
+const { Room } = colyseusPkg;
 
 export class LobbyRoom extends Room {
   maxClients = 100;

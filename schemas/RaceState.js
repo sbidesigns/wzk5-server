@@ -2,7 +2,8 @@
 // Auto-syncs to all clients at patch rate.
 // Uses non-decorator API (defineTypes) so no TypeScript/Babel build step needed.
 
-import { Schema, MapSchema } from '@colyseus/schema';
+import schemaPkg from '@colyseus/schema';
+const { Schema, MapSchema } = schemaPkg;
 
 class Vec3 extends Schema {}
 Schema.defineTypes(Vec3, {

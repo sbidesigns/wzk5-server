@@ -1,7 +1,8 @@
 // server/rooms/HubRoom.js — MMO hub world (100+ players, interest-managed)
 // Players only see others within 100m radius.
 // Sharded: when hub exceeds 50 players, spin up another shard.
-import { Room } from 'colyseus';
+import colyseusPkg from 'colyseus';
+const { Room } = colyseusPkg;
 
 const INTEREST_RADIUS = 100;
 const MAX_PLAYERS_PER_SHARD = 50;
